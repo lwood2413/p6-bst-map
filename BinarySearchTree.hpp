@@ -333,7 +333,7 @@ private:
   // NOTE:    This function must run in constant time.
   //          No iteration or recursion is allowed.
   static bool empty_impl(const Node *node) {
-    assert(false);
+    return node == nullptr;
   }
 
   // EFFECTS: Returns the size of the tree rooted at 'node', which is the
@@ -341,7 +341,12 @@ private:
   //          tree is 0.
   // NOTE:    This function must be tree recursive.
   static int size_impl(const Node *node) {
-    assert(false);
+    //Base Case - Size 0
+    if(empty_impl(node)){
+      return 0;
+    }
+    //Recursive case
+    return 1 + size_impl(node->left) + size_impl(node->right);
   }
 
   // EFFECTS: Returns the height of the tree rooted at 'node', which is the
@@ -349,7 +354,11 @@ private:
   //          The height of an empty tree is 0.
   // NOTE:    This function must be tree recursive.
   static int height_impl(const Node *node) {
-    assert(false);
+    if(empty_impl(node)){
+      return 0;
+    }
+    //Recursive case
+    return 1 + std::max(height_impl(node->left), height_impl(node->right));
   }
 
   // EFFECTS: Creates and returns a pointer to the root of a new node structure
@@ -363,7 +372,14 @@ private:
   // EFFECTS: Frees the memory for all nodes used in the tree rooted at 'node'.
   // NOTE:    This function must be tree recursive.
   static void destroy_nodes_impl(Node *node) {
-    assert(false);
+    //Base case: can't destroy empty tree
+    if(empty_impl(node)){
+      return;
+    }
+    destroy_nodes_impl(node->left);
+    destroy_nodes_impl(node->right);
+    delete node;
+
   }
 
   // EFFECTS : Searches the tree rooted at 'node' for an element equivalent
