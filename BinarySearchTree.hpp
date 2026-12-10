@@ -484,10 +484,12 @@ private:
     if(empty_impl(node)){
       return true;
     }
-    if(!empty_impl(node->left) && !less(max_element_impl(node->left)->datum, node->datum)){
+    if(!empty_impl(node->left) && !less(max_element_impl(node->left)
+    ->datum, node->datum)){
       return false;
     }
-    if(!empty_impl(node->right) && !less(node->datum, min_element_impl(node->right)->datum)){
+    if(!empty_impl(node->right) && !less(node->datum, 
+      min_element_impl(node->right)->datum)){
       return false;
     }
     return check_sorting_invariant_impl(node->right, less)
